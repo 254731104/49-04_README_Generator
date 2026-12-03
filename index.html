@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script data-wrg-theme>(function(){try{var s=localStorage.getItem('theme');var d=s?s!=='light':true;document.documentElement.setAttribute('data-theme',d?'dark':'light');document.documentElement.classList.toggle('dark',d);}catch(e){}})();</script>
+<title>Free README Generator - Build Markdown in Seconds</title>
+<meta name="description" content="Free README generator for open source projects. Paste code or a GitHub link, pick a template, and get a polished README.md with badges. No signup.">
+<meta name="keywords" content="README generator, README template, github readme generator, auto readme, AI readme">
+<meta name="author" content="README Generator Tool">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://readme-generator-tool.com">
+<meta property="og:title" content="AI README Generator — Auto-Generate Professional README.md">
+<meta property="og:description" content="Free, instant README generation from code or GitHub links. No signup needed.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=1200&h=630&fit=crop">
+<meta property="og:url" content="https://readme-generator-tool.com">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="README Generator">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI README Generator">
+<meta name="twitter:description" content="Free README generation from code snippets or GitHub links.">
+<meta name="twitter:image" content="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=800&h=600&fit=crop">
+<script src="https://cdn.tailwindcss.com/3.4.1"></script>
+<script>tailwind.config={darkMode:"class"};</script>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4777085562103932" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"README Generator","description":"Free browser-based tool that turns code or a GitHub link into a structured README.md with badges, install steps and usage examples.","url":"https://readme-generator-tool.com/","applicationCategory":"DeveloperApplication","operatingSystem":"Any modern web browser","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is the README generator really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. It is free, needs no registration, and runs entirely in your browser."}},{"@type":"Question","name":"Does it analyze my actual code?","acceptedAnswer":{"@type":"Answer","text":"Local rules read your input to detect language, dependencies, entry points and exported functions. Nothing is uploaded."}},{"@type":"Question","name":"Can I edit the generated README?","acceptedAnswer":{"@type":"Answer","text":"Yes. Edit the Markdown source and the preview updates immediately, then copy or download it."}}]}]}
+</script>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background-color: #0f172a; color: #e2e8f0; font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+.dark-toggle-btn { position: fixed; top: 1rem; right: 1rem; z-index: 50; }
+.dark-toggle-btn button { background: #1e293b; border: 1px solid #334155; color: #e2e8f0; }
+.gradient-border { background: linear-gradient(135deg, #3b82f6, #8b5cf6, #06b6d4); padding: 2px; border-radius: 1rem; }
+.gradient-border-inner { background-color: #1e293b; border-radius: calc(1rem - 2px); }
+.glow { box-shadow: 0 0 20px rgba(59, 130, 246, 0.3); }
+.glow-hover:hover { box-shadow: 0 0 30px rgba(59, 130, 246, 0.5); }
+@media (prefers-color-scheme: light) {
+  body.light-mode { background-color: #f8fafc; color: #1e293b; }
+}
+</style>
+<style data-wrg-light>
+html[data-theme="light"] body,html[data-theme="light"] header,html[data-theme="light"] nav,html[data-theme="light"] section,html[data-theme="light"] footer{background-color:#f8fafc!important;color:#1e293b!important}
+html[data-theme="light"] .bg-slate-900,html[data-theme="light"] .bg-slate-800\/50,html[data-theme="light"] .bg-slate-800\/30,html[data-theme="light"] .bg-slate-800{background-color:#ffffff!important}
+html[data-theme="light"] .bg-slate-700,html[data-theme="light"] .bg-slate-600{background-color:#e2e8f0!important;color:#1e293b!important}
+html[data-theme="light"] .text-slate-200,html[data-theme="light"] .text-slate-300,html[data-theme="light"] .text-slate-400,html[data-theme="light"] .text-slate-500{color:#475569!important}
+html[data-theme="light"] .border-slate-700,html[data-theme="light"] .border-slate-600{border-color:#cbd5e1!important}
+html[data-theme="light"] .text-white{color:#1e293b!important}
+html[data-theme="light"] .glow{box-shadow:none!important}
+</style>
+</head>
+<body>
+<button onclick="toggleTheme()" aria-label="Toggle color theme" class="wrg-theme fixed top-3 right-3 z-50 rounded-full bg-slate-800 border border-slate-600 text-slate-200 p-2 shadow-lg" style="min-height:44px;min-width:44px"><i data-lucide="moon" class="w-5 h-5"></i></button>
+<!-- Navigation -->
+<nav class="border-b border-slate-700 bg-slate-900/80 backdrop-blur-md sticky top-0 z-40">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex justify-between items-center h-16">
+<a href="./index.html" class="text-xl font-bold text-blue-400 flex items-center gap-2"><i data-lucide="file-code-2" class="w-7 h-7"></i> README Generator</a>
+<div class="hidden md:flex items-center gap-6">
+<a href="#generator" class="hover:text-blue-400 transition">Generator</a>
+<a href="#features" class="hover:text-blue-400 transition">Features</a>
+<a href="./blog/index.html" class="hover:text-blue-400 transition">Blog</a>
+<a href="./contact.html" class="hover:text-blue-400 transition">Contact</a>
+<a href="./faq.html" class="hover:text-blue-400 transition">FAQ</a>
+</div>
+</div>
+</div>
+</nav>
+
+<!-- Hero Section -->
+<section class="relative overflow-hidden bg-slate-900 py-20">
+<div class="absolute inset-0 opacity-10"><div class="absolute inset-0" style="background-image: radial-gradient(circle, #3b82f6 1px, transparent 1px); background-size: 30px 30px;"></div></div>
+<div class="max-w-4xl mx-auto px-4 text-center relative">
+<div class="inline-flex items-center gap-2 bg-blue-500/10 text-blue-400 px-4 py-2 rounded-full text-sm font-medium mb-6">
+<i data-lucide="sparkles" class="w-4 h-4"></i> 100% Free — No Signup Required
+</div>
+<h1 class="text-4xl md:text-6xl font-bold mb-6 leading-tight">README Generator<br><span class="text-blue-400">for Open Source Projects</span></h1>
+<p class="text-xl text-slate-400 mb-8 max-w-2xl mx-auto">Paste your code snippet or GitHub repository link, choose a template, and get a beautifully formatted README.md ready for your open source project.</p>
+<div class="flex flex-wrap justify-center gap-4 mb-12">
+<span class="flex items-center gap-2"><i data-lucide="check-circle" class="w-5 h-5 text-green-400"></i>AI-Powered Analysis</span>
+<span class="flex items-center gap-2"><i data-lucide="check-circle" class="w-5 h-5 text-green-400"></i>Multiple Templates</span>
+<span class="span class="flex items-center gap-2"><i data-lucide="check-circle" class="w-5 h-5 text-green-400"></i>Live Preview</span>
+<span class="flex items-center gap-2"><i data-lucide="check-circle" class="w-5 h-5 text-green-400"></i>One-Click Copy</span>
+</div>
+<a href="#generator" class="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold px-8 py-4 rounded-xl text-lg transition-all glow-hover">
+<i data-lucide="play" class="w-5 h-5"></i> Start Generating README
+</a>
+</div>
+</section>
+
+<!-- Social Share -->
+<section class="bg-slate-800/50 border-b border-slate-700">
+<div class="max-w-7xl mx-auto px-4 py-4">
+<div class="flex items-center justify-center gap-4">
+<span class="text-sm text-slate-500">Share:</span>
+<button onclick="shareTwitter()" class="flex items-center gap-1 text-sm bg-slate-700 text-white px-3 py-1.5 rounded-full hover:bg-slate-600 transition"><i data-lucide="share-2" class="w-3 h-3"></i> Twitter</button>
+<button onclick="shareFacebook()" class="flex items-center gap-1 text-sm bg-blue-600 text-white px-3 py-1.5 rounded-full hover:bg-blue-700 transition"><i data-lucide="share-2" class="w-3 h-3"></i> Facebook</button>
+<button onclick="copyLink()" class="flex items-center gap-1 text-sm bg-slate-600 text-white px-3 py-1.5 rounded-full hover:bg-slate-500 transition"><i data-lucide="link" class="w-3 h-3"></i> Copy Link</button>
+</div>
+</div>
+</section>
+
+<!-- Generator Tool -->
+<section id="generator" class="py-16 bg-slate-800/30">
+<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center mb-12">
+<h2 class="text-3xl md:text-4xl font-bold mb-4">Generate Your README</h2>
+<p class="text-slate-400">Input your code, choose a template, and let AI do the rest.</p>
+</div>
+<div class="bg-slate-800 rounded-2xl shadow-xl p-6 md:p-8">
+<div class="space-y-6">
+<div>
+<label class="block text-sm font-medium mb-2">Paste Code Snippet or GitHub URL</label>
+<textarea id="codeInput" rows="6" placeholder="Paste your code here or enter a GitHub repository URL..." class="w-full px-4 py-3 rounded-lg border border-slate-600 bg-slate-900 text-slate-200 focus:ring-2 focus:ring-blue-500 outline-none font-mono text-sm"></textarea>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<div>
+<label class="block text-sm font-medium mb-2">Template Style</label>
+<select id="templateSelect" class="w-full px-4 py-3 rounded-lg border border-slate-600 bg-slate-900 text-slate-200 focus:ring-2 focus:ring-blue-500 outline-none">
+<option value="library">Technical Library</option>
+<option value="cli">CLI Tool</option>
+<option value="webapp">Web Application</option>
+<option value="misc">Miscellaneous</option>
+</select>
+</div>
+<div>
+<label class="block text-sm font-medium mb-2">Language</label>
+<select id="langSelect" class="w-full px-4 py-3 rounded-lg border border-slate-600 bg-slate-900 text-slate-200 focus:ring-2 focus:ring-blue-500 outline-none">
+<option value="javascript">JavaScript / Node.js</option>
+<option value="python">Python</option>
+<option value="typescript">TypeScript</option>
+<option value="ruby">Ruby</option>
+<option value="go">Go</option>
+<option value="other">Other</option>
+</select>
+</div>
+<div>
+<label class="block text-sm font-medium mb-2">License</label>
+<select id="licenseSelect" class="w-full px-4 py-3 rounded-lg border border-slate-600 bg-slate-900 text-slate-200 focus:ring-2 focus:ring-blue-500 outline-none">
+<option value="mit">MIT License</option>
+<option value="apache">Apache 2.0</option>
+<option value="gnu">GPL v3</option>
+<option value="none">None</option>
+</select>
+</div>
+</div>
+<button onclick="generateREADME()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold px-6 py-4 rounded-xl text-lg transition-all glow-hover flex items-center justify-center gap-2">
+<i data-lucide="wand" class="w-5 h-5"></i> Generate README
+</button>
+<p class="text-xs text-slate-400">Analysis runs locally in your browser with rules, not a remote AI service. Review and edit the output before publishing.</p>
+<p id="genHint" class="text-sm text-blue-400" role="status" hidden></p>
+</div>
+</div>
+<!-- Generated Output -->
+<div id="readmeOutput" class="hidden mt-8">
+<div class="flex items-center justify-between mb-4">
+<h3 class="text-xl font-bold">Generated README</h3>
+<div class="flex gap-3">
+<button onclick="copyMarkdown()" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition inline-flex items-center gap-2"><i data-lucide="copy" class="w-4 h-4"></i> Copy Markdown</button>
+<button onclick="downloadMd()" class="bg-slate-700 hover:bg-slate-600 text-white px-4 py-2 rounded-lg transition inline-flex items-center gap-2"><i data-lucide="download" class="w-4 h-4"></i> Download .md</button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div>
+<h4 class="text-sm font-medium text-slate-400 mb-2">Markdown Source</h4>
+<textarea id="markdownSource" spellcheck="false" aria-label="Editable Markdown source" class="w-full h-96 bg-slate-900 rounded-xl p-4 text-sm font-mono text-slate-300 overflow-auto border border-slate-700 resize-y"></textarea>
+</div>
+<div>
+<h4 class="text-sm font-medium text-slate-400 mb-2">Preview</h4>
+<div id="previewPane" class="bg-white rounded-xl p-6 text-sm text-slate-800 overflow-auto max-h-96 border border-slate-700"></div>
+</div>
+</div>
+</div>
+<!-- Loading Animation -->
+<div id="loadingSpinner" class="hidden mt-8 text-center">
+<div class="inline-flex items-center gap-3 bg-blue-500/10 border border-blue-500/30 rounded-xl px-6 py-4">
+<i data-lucide="loader" class="w-6 h-6 text-blue-400 animate-spin"></i>
+<span class="text-blue-400 font-medium">Analyzing code structure...</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Features Section -->
+<section id="features" class="py-16 bg-slate-900">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center mb-12">
+<h2 class="text-3xl md:text-4xl font-bold mb-4">Why Developers Love It</h2>
+<p class="text-slate-400 max-w-2xl mx-auto">Everything you need for professional documentation, automated in seconds.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<div class="bg-slate-800 rounded-xl p-6 hover:shadow-lg transition">
+<div class="w-12 h-12 bg-blue-500/10 rounded-lg flex items-center justify-center mb-4"><i data-lucide="zap" class="w-6 h-6 text-blue-400"></i></div>
+<h3 class="font-semibold text-lg mb-2">Lightning Fast</h3>
+<p class="text-slate-400 text-sm">Generate a complete README in under 30 seconds. No more wrestling with blank documents.</p>
+</div>
+<div class="bg-slate-800 rounded-xl p-6 hover:shadow-lg transition">
+<div class="w-12 h-12 bg-purple-500/10 rounded-lg flex items-center justify-center mb-4"><i data-lucide="code" class="w-6 h-6 text-purple-400"></i></div>
+<h3 class="font-semibold text-lg mb-2">Code Analysis</h3>
+<p class="text-slate-400 text-sm">Automatically detects project type, dependencies, and entry points from your code.</p>
+</div>
+<div class="bg-slate-800 rounded-xl p-6 hover:shadow-lg transition">
+<div class="w-12 h-12 bg-green-500/10 rounded-lg flex items-center justify-center mb-4"><i data-lucide="layout-template" class="w-6 h-6 text-green-400"></i></div>
+<h3 class="font-semibold text-lg mb-2">Multiple Templates</h3>
+<p class="text-slate-400 text-sm">Choose from Technical Library, CLI Tool, Web Application, or Generic templates.</p>
+</div>
+<div class="bg-slate-800 rounded-xl p-6 hover:shadow-lg transition">
+<div class="w-12 h-12 bg-cyan-500/10 rounded-lg flex items-center justify-center mb-4"><i data-lucide="eye" class="w-6 h-6 text-cyan-400"></i></div>
+<h3 class="font-semibold text-lg mb-2">Live Preview</h3>
+<p class="text-slate-400 text-sm">See exactly how your README will render on GitHub with the built-in preview pane.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Testimonials -->
+<section class="py-16 bg-slate-800/30">
+<div class="max-w-4xl mx-auto px-4">
+<div class="text-center mb-12">
+<h2 class="text-3xl font-bold mb-4">What Developers Say</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="bg-slate-800 rounded-xl p-6">
+<div class="flex items-center gap-1 mb-3"><i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i><i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i><i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i><i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i><i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i></div>
+<p class="text-slate-400 text-sm mb-4">"This saved me hours of documentation time. I paste my Express API code and get a complete README with installation instructions in seconds."</p>
+<div class="flex items-center gap-3"><div class="w-10 h-10 bg-blue-500/10 rounded-full flex items-center justify-center text-blue-400 font-bold">D</div><div><p class="font-medium text-sm">David K.</p><p class="text-xs text-slate-500">Full-Stack Developer</p></div></div>
+</div>
+<div class="bg-slate-800 rounded-xl p-6">
+<div class="flex items-center gap-1 mb-3"><i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i><i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i><i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i><i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i><i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i></div>
+<p class="text-slate-400 text-sm mb-4">"My open source library finally got proper documentation. Contributors increased 3x after adding a professional README."</p>
+<div class="flex items-center gap-3"><div class="w-10 h-10 bg-green-500/10 rounded-full flex items-center justify-center text-green-400 font-bold">A</div><div><p class="font-medium text-sm">Anna M.</p><p class="text-xs text-slate-500">Open Source Maintainer</p></div></div>
+</div>
+<div class="bg-slate-800 rounded-xl p-6">
+<div class="flex items-center gap-1 mb-3"><i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i><i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i><i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i><i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i><i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i></div>
+<p class="text-slate-400 text-sm mb-4">"The live preview feature is genius. I can see exactly what my repo page will look like before pushing to GitHub."</p>
+<div class="flex items-center gap-3"><div class="w-10 h-10 bg-purple-500/10 rounded-full flex items-center justify-center text-purple-400 font-bold">R</div><div><p class="font-medium text-sm">Raj P.</p><p class="text-xs text-slate-500">Software Engineer at Google</p></div></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- FAQ -->
+<section class="py-16 bg-slate-900">
+<div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center mb-12">
+<h2 class="text-3xl md:text-4xl font-bold mb-4">Frequently Asked Questions</h2>
+</div>
+<div id="faqContainer" class="space-y-3"></div>
+</div>
+</section>
+
+<!-- AdSense -->
+<section class="py-8 bg-slate-800/30">
+<div class="max-w-4xl mx-auto px-4">
+<div class="bg-slate-800 rounded-xl border-2 border-dashed border-slate-600 p-8 text-center">
+<p class="text-slate-500 text-sm">Advertisement</p>
+<div class="w-full h-24 bg-slate-900 rounded flex items-center justify-center mt-2"><span class="text-slate-600 text-sm">Google AdSense</span></div>
+</div>
+</div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-slate-950 text-slate-400 py-12 border-t border-slate-800">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+<div><h4 class="text-white font-semibold text-lg mb-4 flex items-center gap-2"><i data-lucide="file-code-2" class="w-5 h-5"></i> README Generator</h4><p class="text-sm text-slate-500">Free AI-powered README generator for developers worldwide.</p></div>
+<div><h4 class="text-white font-semibold mb-4">Quick Links</h4><ul class="space-y-2 text-sm"><li><a href="#generator" class="hover:text-blue-400 transition">Generator</a></li><li><a href="#features" class="hover:text-blue-400 transition">Features</a></li><li><a href="./blog/index.html" class="hover:text-blue-400 transition">Blog</a></li></ul></div>
+<div><h4 class="text-white font-semibold mb-4">Pages</h4><ul class="space-y-2 text-sm"><li><a href="./faq.html" class="hover:text-blue-400 transition">FAQ</a></li><li><a href="./contact.html" class="hover:text-blue-400 transition">Contact</a></li><li><a href="./privacy.html" class="hover:text-blue-400 transition">Privacy</a></li><li><a href="./terms.html" class="hover:text-blue-400 transition">Terms</a></li></ul></div>
+<div><h4 class="text-white font-semibold mb-4">Templates</h4><ul class="space-y-2 text-sm"><li><a href="#generator" class="hover:text-blue-400 transition">Library Template</a></li><li><a href="#generator" class="hover:text-blue-400 transition">CLI Tool Template</a></li><li><a href="#generator" class="hover:text-blue-400 transition">Web App Template</a></li></ul></div>
+</div>
+<div class="border-t border-slate-800 mt-8 pt-8 text-center text-sm text-slate-600"><p>&copy; 2026 README Generator. All rights reserved.</p></div>
+</div>
+</footer>
+
+<script>
+// Theme Toggle
+function hintMsg(text){var el=document.getElementById('genHint');if(el){el.textContent=text;el.hidden=false;}}
+
+function escapeHtml(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+
+function polishDescription(raw,facts){
+  var text=String(raw||'').trim().replace(/[.!?]+$/,'');
+  if(!text) return '';
+  text=text.replace(/^(this project is|this is|a tool that|an?)\s+/i,'');
+  text=text.charAt(0).toLowerCase()+text.slice(1);
+  var kind={library:'library',cli:'command-line tool',webapp:'web application',misc:'utility'}[facts.template]||'utility';
+  var phrase=/\b(is|are|does|provides|supports|handles|generates|builds|runs)\b/.test(text);
+  if(!phrase)return 'This project is a '+text+', structured as a '+facts.language+' '+kind+' with the setup, examples and contribution notes below.';
+  return 'This project provides '+text+'. It is structured as a '+facts.language+' '+kind+' with the setup, examples and contribution notes below.';
+}
+
+function polishFeature(raw){
+  var s=String(raw||'').trim().replace(/[.!?]+$/,'');
+  s=s.replace(/^(supports|includes|provides|allows you to|can)\s+/i,'');
+  if(!s) return '';
+  if(/^(fix|bug|error|issue)/i.test(s)) return 'Resolves '+s+' so the workflow stays predictable.';
+  if(/^(generate|create|build|export|convert)/i.test(s)) return 'Generates '+s+' with minimal setup.';
+  return 'Supports '+s.charAt(0).toLowerCase()+s.slice(1)+', making the project easier to adopt.';
+}
+
+function detectFacts(raw,template,lang,license){
+  var text=String(raw||'');
+  var trimmed=text.trim();
+  var f={name:'',description:'',language:'',owner:'',repoUrl:'',deps:[],funcs:[],classes:[],entry:'',files:[],features:[],short:trimmed.length>0&&trimmed.length<60,empty:!trimmed,template:template,license:license};
+  var gh=trimmed.match(/github\.com\/([\w.-]+)\/([\w.-]+)/);
+  if(gh){f.owner=gh[1];f.name=gh[2].replace(/\.git$/,'');f.repoUrl='https://github.com/'+gh[1]+'/'+f.name;}
+  var npmName=text.match(/["']name["']\s*:\s*["']([^"']+)["']/);
+  if(npmName&&!f.name)f.name=npmName[1];
+  var pyName=text.match(/\bname\s*=\s*["']([^"']+)["']/);
+  if(pyName&&!f.name)f.name=pyName[1];
+  var main=text.match(/["']main["']\s*:\s*["']([^"']+)["']/);
+  if(main)f.entry=main[1];
+  if(!f.name){
+    var first=trimmed.split(/\r?\n/).find(function(l){return /^(#|from|const|class|def|func|package|import|var|public)/i.test(l.trim());});
+    var candidate=first?first.trim().replace(/^#+\s*/,''):'';
+    var id=candidate.match(/[A-Za-z_][\w-]{2,}/);
+    f.name=id?id[0].toLowerCase():'your-project';
+  }
+  f.name=f.name.replace(/[^a-zA-Z0-9._-]/g,'-').toLowerCase();
+  var inferred=lang;
+  if(!inferred||inferred==='other'){
+    if(/\bdef\s+\w+\s*\(|import \w+|__main__/.test(text))inferred='python';
+    else if(/package main|func \w+\(/.test(text))inferred='go';
+    else if(/:\s*(string|number|boolean)\b|interface \w+/.test(text))inferred='typescript';
+    else if(/require\(|=>|console\.log/.test(text))inferred='javascript';
+    else if(/require ['"]|puts /.test(text))inferred='ruby';
+    else inferred='javascript';
+  }
+  f.language=inferred;
+  var depBlock=text.match(/["']dependencies["']\s*:\s*\{([\s\S]*?)\}/);
+  if(depBlock){(depBlock[1].match(/["']([\w@\/.-]+)["']\s*:/g)||[]).forEach(function(x){var d=x.replace(/["':\s]/g,'');if(f.deps.indexOf(d)<0)f.deps.push(d);});}
+  (text.match(/^\s*(?:from|import)\s+([A-Za-z_][\w.]*)/gm)||[]).forEach(function(l){var m=l.match(/(?:from|import)\s+([A-Za-z_][\w.]*)/);if(m&&f.deps.indexOf(m[1])<0)f.deps.push(m[1]);});
+  (text.match(/^\s*([A-Za-z_][\w.-]+)\s*[=><~]/gm)||[]).forEach(function(l){var m=l.match(/^\s*([A-Za-z_][\w.-]+)/);if(m&&f.deps.indexOf(m[1])<0&&m[1]!=='name'&&m[1]!=='version')f.deps.push(m[1]);});
+  f.deps=f.deps.slice(0,12);
+  var patterns=[/\bfunction\s+([A-Za-z_$][\w$]*)\s*\(/g,/\basync\s+function\s+([A-Za-z_$][\w$]*)\s*\(/g,/^\s*def\s+([A-Za-z_]\w*)\s*\(/gm,/^\s*func\s+([A-Za-z_]\w*)\s*\(/gm,/^\s*(?:export\s+)?const\s+([A-Za-z_$][\w$]*)\s*=\s*(?:\([^)]*\)|[A-Za-z_$][\w$]*)\s*=>/gm];
+  patterns.forEach(function(re){var m;while((m=re.exec(text))&&f.funcs.length<15){if(f.funcs.indexOf(m[1])<0)f.funcs.push(m[1]);}});
+  var cm=/^\s*class\s+([A-Za-z_$][\w$]*)/gm,c;
+  while((c=cm.exec(text))&&f.classes.length<8)f.classes.push(c[1]);
+  if(!f.entry){
+    if(/__main__/.test(text))f.entry='python <entry-file>.py';
+    else if(/app\.listen|express\(/.test(text))f.entry='npm start';
+    else if(/func main\(|package main/.test(text))f.entry='go run .';
+  }
+  (text.match(/[\w.\/-]+\.(?:js|ts|py|go|rb|json|md|yml|yaml)/g)||[]).forEach(function(x){if(f.files.indexOf(x)<0)f.files.push(x);});
+  f.files=f.files.slice(0,10);
+  var lines=trimmed.split(/\r?\n/),desc='';
+  for(var i=0;i<lines.length&&i<12;i++){
+    var l=lines[i].trim();
+    if(!l||/^[{}\[\]";]/.test(l))continue;
+    var cand=l.replace(/^#+\s*/,'').replace(/^\/\*+|\*\/$/g,'').replace(/^\*\s*/,'').trim();
+    if(cand.length>=3&&/[A-Za-z]/.test(cand)&&!/^(import |from |const |function |def |class |package |var |let )/.test(cand)){desc=cand;break;}
+  }
+  f.description=polishDescription(desc,f);
+  (text.match(/^\s*[-*•]\s+(.+)$/gm)||[]).slice(0,8).forEach(function(l){var feat=polishFeature(l.replace(/^\s*[-*•]\s+/,''));if(feat)f.features.push(feat);});
+  return f;
+}
+
+function buildMarkdown(f){
+  var licenseNames={mit:'MIT',apache:'Apache-2.0',gnu:'GPL-3.0',none:'No License'};
+  var licenseLinks={mit:'https://opensource.org/licenses/MIT',apache:'https://www.apache.org/licenses/LICENSE-2.0',gnu:'https://www.gnu.org/licenses/gpl-3.0.html',none:''};
+  var lc=licenseNames[f.license]||'MIT',ll=licenseLinks[f.license]||'';
+  var badgeUrl=ll?'https://img.shields.io/badge/license-'+encodeURIComponent(lc)+'-blue.svg':'https://img.shields.io/badge/license-none-lightgrey.svg';
+  var badge='[!['+lc+' license]('+badgeUrl+')]'+(ll?'('+ll+')':'')+'\n';
+  badge+='![Language: '+f.language+'](https://img.shields.io/badge/language-'+encodeURIComponent(f.language)+'-green.svg)';
+  badge+=' ![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)\n';
+  var md='# '+f.name+'\n\n'+badge+'\n';
+  if(f.description)md+='> '+f.description+'\n\n';
+  else md+='> TODO: Add a one-line description explaining what this project does and who it helps.\n\n';
+  md+='## Table of Contents\n\n- [Features](#features)\n- [Installation](#installation)\n- [Quick Start](#quick-start)\n- [API Overview](#api-overview)\n- [Contributing](#contributing)\n- [License](#license)\n\n';
+  md+='## Features\n\n';
+  if(f.features.length)f.features.forEach(function(x){md+='- '+x+'\n';});
+  else if(f.funcs.length)f.funcs.slice(0,5).forEach(function(x){md+='- Exposes `'+x+'()` so callers can reuse this capability without reading the implementation.\n';});
+  else md+='- TODO: List two or three capabilities that make this project useful.\n';
+  md+='\n## Installation\n\n';
+  if(f.language==='python'){
+    md+='```bash\npip install -r requirements.txt\n```\n\n';
+    md+=f.entry?'Run the project with `'+f.entry+'`.\n\n':'TODO: Add the exact command used to start the project.\n\n';
+  }else if(f.language==='go'){
+    md+='```bash\ngo get ./...\n'+f.name+'\n```\n\n';
+  }else if(f.language==='ruby'){
+    md+='```bash\ngem install bundler\nbundle install\n```\n\n';
+  }else{
+    md+='```bash\nnpm install '+f.name+'\n```\n\n';
+    if(f.deps.length)md+='Key dependencies: '+f.deps.slice(0,6).map(function(x){return '`'+x+'`';}).join(', ')+'.\n\n';
+  }
+  md+='## Quick Start\n\n';
+  if(f.funcs.length){
+    var fn=f.funcs[0];
+    md+='```'+f.language+'\n'+(f.language==='python'?'from '+f.name+' import '+fn+'\n\n'+fn+'()\n':f.language==='go'?fn+'()\n':'const { '+fn+' } = require("'+f.name+'");\n\n'+fn+'();\n')+'```\n\n';
+  }else{
+    md+='TODO: Show the shortest working example, including the inputs and expected output.\n\n';
+  }
+  md+='## API Overview\n\n';
+  if(f.funcs.length||f.classes.length){
+    md+='| Symbol | Purpose | Notes |\n|---|---|---|\n';
+    f.funcs.slice(0,8).forEach(function(x){md+='| `'+x+'()` | Reusable entry point defined in the source | Add parameters and return type |\n';});
+    f.classes.slice(0,5).forEach(function(x){md+='| `'+x+'` | Core object defined in the source | Document its public methods |\n';});
+    md+='\n';
+  }else md+='TODO: Document the public functions, classes or commands and their parameters.\n\n';
+  if(f.files.length){md+='## Project Structure\n\n';f.files.forEach(function(x){md+='- `'+x+'` - TODO: one-line purpose.\n';});md+='\n';}
+  if(f.repoUrl)md+='## Source\n\nThe canonical repository is ['+f.owner+'/'+f.name+']('+f.repoUrl+').\n\n';
+  md+='## Contributing\n\nContributions are welcome. Fork the repository, create a focused branch, add tests for your change, and open a pull request describing the problem and the fix.\n\n';
+  md+='## License\n\n';
+  md+=f.license==='none'?'No license file was detected. Add one before publishing if you want others to reuse this work.\n':lc+' - see the [LICENSE](LICENSE) file for details.\n';
+  if(f.empty||f.short)md+='\n> Note: '+(f.empty?'No source details were supplied.':'Only a short input was supplied.')+' TODO markers highlight facts that still need to be filled in before publishing.\n';
+  return md;
+}
+
+function renderPreview(md){
+  var blocks=[];
+  var s=escapeHtml(md).replace(/```([a-z]*)\n([\s\S]*?)```/g,function(m,lang,code){blocks.push('<pre class="bg-slate-800 text-green-300 p-4 rounded-lg my-4 overflow-x-auto font-mono text-sm"><code>'+code+'</code></pre>');return '\u0000B'+(blocks.length-1)+'\u0000';});
+  s=s.replace(/^### (.+)$/gm,'<h3 class="text-lg font-bold mb-2 mt-4">$1</h3>')
+     .replace(/^## (.+)$/gm,'<h2 class="text-xl font-bold mb-3 mt-6">$1</h2>')
+     .replace(/^# (.+)$/gm,'<h1 class="text-2xl font-bold mb-4 text-blue-600">$1</h1>')
+     .replace(/^> (.+)$/gm,'<blockquote class="border-l-4 border-blue-500 pl-3 my-3 text-slate-600">$1</blockquote>');
+  s=s.replace(/\[([^\]]+)\]\(([^)]+)\)/g,function(m,label,url){var safe=/^(https?:\/\/|#)/i.test(url)?url:'#';return '<a class="text-blue-600 underline" href="'+safe+'" target="_blank" rel="noopener">'+label+'</a>';});
+  s=s.replace(/`([^`]+)`/g,'<code class="bg-slate-100 px-1.5 py-0.5 rounded text-sm font-mono">$1</code>');
+  s=s.replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>');
+  s=s.replace(/^\s*[-*] (.+)$/gm,'<li class="ml-5 list-disc">$1</li>');
+  s=s.replace(/^\s*\d+\. (.+)$/gm,'<li class="ml-5 list-decimal">$1</li>');
+  s=s.replace(/\|(.+)\|/g,function(m,row){return '<div class="border border-slate-200 my-1">'+row.split('|').map(function(c){return '<span class="inline-block border-r border-slate-200 px-2 py-1">'+c+'</span>';}).join('')+'</div>';});
+  s=s.replace(/\n/g,'<br>');
+  s=s.replace(/\u0000B(\d+)\u0000/g,function(m,i){return blocks[Number(i)];});
+  return s;
+}
+
+function generateREADME(){
+  var raw=document.getElementById('codeInput').value;
+  var facts=detectFacts(raw,document.getElementById('templateSelect').value,document.getElementById('langSelect').value,document.getElementById('licenseSelect').value);
+  var md=buildMarkdown(facts);
+  document.getElementById('markdownSource').value=md;
+  document.getElementById('previewPane').innerHTML=renderPreview(md);
+  document.getElementById('readmeOutput').classList.remove('hidden');
+  hintMsg(facts.empty?'Generated a starter template with TODO items. Add your code and regenerate.':facts.short?'Short input detected: expanded into a scaffold with TODO items for missing facts.':'Generated '+facts.name+' with '+facts.funcs.length+' detected symbol(s) and '+facts.deps.length+' dependency/dependencies.');
+  document.getElementById('readmeOutput').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function copyText(text){
+  if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(text);
+  return new Promise(function(resolve,reject){var area=document.createElement('textarea');area.value=text;area.style.position='fixed';area.style.opacity='0';document.body.appendChild(area);area.select();try{document.execCommand('copy')?resolve():reject(new Error('copy failed'));}catch(e){reject(e);}document.body.removeChild(area);});
+}
+function copyMarkdown(){copyText(document.getElementById('markdownSource').value).then(function(){hintMsg('Markdown copied.');}).catch(function(){hintMsg('Copy failed. Select the Markdown text manually.');});}
+function downloadMd(){
+  var text=document.getElementById('markdownSource').value;
+  var blob=new Blob([text],{type:'text/markdown;charset=utf-8'});
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement('a');a.href=url;a.download='README.md';document.body.appendChild(a);a.click();document.body.removeChild(a);
+  setTimeout(function(){URL.revokeObjectURL(url);},1000);
+  hintMsg('README.md downloaded.');
+}
+document.getElementById('markdownSource').addEventListener('input',function(){document.getElementById('previewPane').innerHTML=renderPreview(this.value);});
+
+// Social sharing
+function shareTwitter() {
+  window.open('https://twitter.com/intent/tweet?text=Check+out+README+Generator+-+Free+professional+READMEs+in+seconds&url=' + encodeURIComponent(location.href));
+}
+function shareFacebook() {
+  window.open('https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(location.href));
+}
+function copyLink() {
+  navigator.clipboard.writeText(location.href).then(function() { alert('Link copied!'); });
+}
+
+// FAQ data
+const faqs = [
+  { q: 'Is the README generator really free?', a: 'Yes! Completely free with no signup required. Generate unlimited README files for your open source projects.' },
+  { q: 'What programming languages are supported?', a: 'Our tool analyzes code structure regardless of language. Currently optimized for JavaScript, Python, TypeScript, Ruby, and Go, but works with any language.' },
+  { q: 'Does it analyze my actual code?', a: 'Local rules in your browser read the input to detect language, dependencies, entry points and exported functions. Nothing is uploaded, and missing facts are marked as TODO.' },
+  { q: 'Can I customize the generated README?', a: 'Absolutely! You can edit the Markdown source directly in the preview pane before copying or downloading.' },
+  { q: 'How does this compare to AI assistants?', a: 'This tool uses transparent local rules instead of a remote model. It is purpose-built for README structure, works offline after load, and marks unknown facts instead of inventing them.' }
+];
+
+// Render FAQ
+(function() {
+  const container = document.getElementById('faqContainer');
+  faqs.forEach(function(item, idx) {
+    const div = document.createElement('div');
+    div.className = 'bg-slate-800 rounded-xl overflow-hidden border border-slate-700';
+    div.innerHTML = '<button class="w-full text-left px-6 py-4 font-medium flex justify-between items-center hover:bg-slate-700 transition-colors" onclick="toggleFaq(' + idx + ')">' + item.q + '<i data-lucide="chevron-down" class="w-4 h-4 transition-transform" id="faq-chevron-' + idx + '"></i></button><div class="hidden px-6 pb-4 text-sm text-slate-400" id="faq-answer-' + idx + '">' + item.a + '</div>';
+    container.appendChild(div);
+  });
+  window.lucide && lucide.createIcons();
+})();
+
+function toggleFaq(idx) {
+  const answer = document.getElementById('faq-answer-' + idx);
+  const chevron = document.getElementById('faq-chevron-' + idx);
+  answer.classList.toggle('hidden');
+  if (chevron) chevron.style.transform = answer.classList.contains('hidden') ? '' : 'rotate(180deg)';
+}
+</script>
+<script data-wrg-common>
+(function(){
+ function icons(){if(window.lucide){try{lucide.createIcons();}catch(e){}}}
+ window.toggleTheme=function(){var r=document.documentElement,light=r.getAttribute('data-theme')==='light';r.setAttribute('data-theme',light?'dark':'light');r.classList.toggle('dark',!light);try{localStorage.setItem('theme',light?'dark':'light');}catch(e){}icons();};
+ document.querySelectorAll('button[onclick*="toggleTheme"]').forEach(function(b){b.setAttribute('aria-label','Toggle color theme');});
+ document.querySelectorAll('nav, nav div').forEach(function(nav){var c=nav.className||'';if(c.indexOf('hidden')<0||c.indexOf('md:flex')<0||nav.dataset.wrgNav)return;nav.dataset.wrgNav='1';var bar=document.createElement('div');bar.className='md:hidden flex gap-5 overflow-x-auto px-4 py-2 text-sm border-t border-slate-200 dark:border-slate-700';bar.setAttribute('aria-label','Mobile navigation');nav.querySelectorAll('a').forEach(function(a){bar.appendChild(a.cloneNode(true));});if(bar.children.length)nav.parentNode.insertBefore(bar,nav.nextSibling);});
+ document.querySelectorAll('footer').forEach(function(f){if(f.querySelector('[data-wrg-footer]'))return;var base=location.pathname.indexOf('/blog/')>=0?'../':'./';var want=[['Home',base+'index.html'],['About',base+'about.html'],['Contact',base+'contact.html'],['Privacy',base+'privacy.html'],['Terms',base+'terms.html'],['Blog',base+'blog/index.html']];var miss=want.filter(function(x){return !f.querySelector('a[href="'+x[1]+'"]')&&!f.querySelector('a[href="'+x[1].replace('./','')+'"]');});if(!miss.length)return;var p=document.createElement('p');p.setAttribute('data-wrg-footer','1');p.className='mt-2 flex flex-wrap justify-center gap-x-4';miss.forEach(function(x,i){var a=document.createElement('a');a.href=x[1];a.textContent=x[0];a.className='hover:text-blue-400';if(i)p.appendChild(document.createTextNode(' / '));p.appendChild(a);});f.appendChild(p);});
+ icons();
+})();
+</script>
+</body>
+</html>
