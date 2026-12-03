@@ -24,7 +24,7 @@ Open <http://127.0.0.1:8899/index.html>.
 
 ## Deploy
 
-Deploy the `site` directory to Cloudflare Pages with no build command. The canonical domain used in the sitemap and page metadata is `https://readme-generator-tool.com`.
+Deploy the `site` directory to Cloudflare Pages with no build command. The canonical domain used in the sitemap and page metadata is `https://readme-generator-9f5.pages.dev`.
 
 ## Structure
 

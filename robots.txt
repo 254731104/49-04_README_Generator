@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /admin/
 
-Sitemap: https://readme-generator-tool.com/sitemap.xml
+Sitemap: https://readme-generator-9f5.pages.dev/sitemap.xml
