@@ -114,7 +114,7 @@ html[data-theme="light"] .glow{box-shadow:none!important}
 <label class="block text-sm font-medium mb-2">Paste Code Snippet or GitHub URL</label>
 <textarea id="codeInput" rows="6" placeholder="Paste your code here or enter a GitHub repository URL..." class="w-full px-4 py-3 rounded-lg border border-slate-600 bg-slate-900 text-slate-200 focus:ring-2 focus:ring-blue-500 outline-none font-mono text-sm"></textarea>
 </div>
-<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-4">
 <div>
 <label class="block text-sm font-medium mb-2">Template Style</label>
 <select id="templateSelect" class="w-full px-4 py-3 rounded-lg border border-slate-600 bg-slate-900 text-slate-200 focus:ring-2 focus:ring-blue-500 outline-none">
@@ -122,6 +122,15 @@ html[data-theme="light"] .glow{box-shadow:none!important}
 <option value="cli">CLI Tool</option>
 <option value="webapp">Web Application</option>
 <option value="misc">Miscellaneous</option>
+<option value="dataset">Dataset</option>
+</select>
+</div>
+<div>
+<label class="block text-sm font-medium mb-2">Output Style</label>
+<select id="styleSelect" class="w-full px-4 py-3 rounded-lg border border-slate-600 bg-slate-900 text-slate-200 focus:ring-2 focus:ring-blue-500 outline-none">
+<option value="comprehensive">Comprehensive</option>
+<option value="minimal">Minimal</option>
+<option value="starter">Starter (with TODOs)</option>
 </select>
 </div>
 <div>
@@ -159,6 +168,7 @@ html[data-theme="light"] .glow{box-shadow:none!important}
 <div class="flex gap-3">
 <button onclick="copyMarkdown()" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition inline-flex items-center gap-2"><i data-lucide="copy" class="w-4 h-4"></i> Copy Markdown</button>
 <button onclick="downloadMd()" class="bg-slate-700 hover:bg-slate-600 text-white px-4 py-2 rounded-lg transition inline-flex items-center gap-2"><i data-lucide="download" class="w-4 h-4"></i> Download .md</button>
+<button onclick="openGitHub()" class="bg-slate-700 hover:bg-slate-600 text-white px-4 py-2 rounded-lg transition inline-flex items-center gap-2"><i data-lucide="github" class="w-4 h-4"></i> Create GitHub Repo</button>
 </div>
 </div>
 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -187,7 +197,7 @@ html[data-theme="light"] .glow{box-shadow:none!important}
 <section id="features" class="py-16 bg-slate-900">
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 <div class="text-center mb-12">
-<h2 class="text-3xl md:text-4xl font-bold mb-4">Why Developers Love It</h2>
+<h2 class="text-3xl md:text-4xl font-bold mb-4">Best README Templates</h2>
 <p class="text-slate-400 max-w-2xl mx-auto">Everything you need for professional documentation, automated in seconds.</p>
 </div>
 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -198,17 +208,17 @@ html[data-theme="light"] .glow{box-shadow:none!important}
 </div>
 <div class="bg-slate-800 rounded-xl p-6 hover:shadow-lg transition">
 <div class="w-12 h-12 bg-purple-500/10 rounded-lg flex items-center justify-center mb-4"><i data-lucide="code" class="w-6 h-6 text-purple-400"></i></div>
-<h3 class="font-semibold text-lg mb-2">Code Analysis</h3>
+<h3 class="font-semibold text-lg mb-2">AI Code Analysis</h3>
 <p class="text-slate-400 text-sm">Automatically detects project type, dependencies, and entry points from your code.</p>
 </div>
 <div class="bg-slate-800 rounded-xl p-6 hover:shadow-lg transition">
 <div class="w-12 h-12 bg-green-500/10 rounded-lg flex items-center justify-center mb-4"><i data-lucide="layout-template" class="w-6 h-6 text-green-400"></i></div>
-<h3 class="font-semibold text-lg mb-2">Multiple Templates</h3>
+<h3 class="font-semibold text-lg mb-2">Badge Generation</h3>
 <p class="text-slate-400 text-sm">Choose from Technical Library, CLI Tool, Web Application, or Generic templates.</p>
 </div>
 <div class="bg-slate-800 rounded-xl p-6 hover:shadow-lg transition">
 <div class="w-12 h-12 bg-cyan-500/10 rounded-lg flex items-center justify-center mb-4"><i data-lucide="eye" class="w-6 h-6 text-cyan-400"></i></div>
-<h3 class="font-semibold text-lg mb-2">Live Preview</h3>
+<h3 class="font-semibold text-lg mb-2">Multi-Language Support</h3>
 <p class="text-slate-400 text-sm">See exactly how your README will render on GitHub with the built-in preview pane.</p>
 </div>
 </div>
@@ -300,10 +310,10 @@ function polishFeature(raw){
   return 'Supports '+s.charAt(0).toLowerCase()+s.slice(1)+', making the project easier to adopt.';
 }
 
-function detectFacts(raw,template,lang,license){
+function detectFacts(raw,template,lang,license,style){
   var text=String(raw||'');
   var trimmed=text.trim();
-  var f={name:'',description:'',language:'',owner:'',repoUrl:'',deps:[],funcs:[],classes:[],entry:'',files:[],features:[],short:trimmed.length>0&&trimmed.length<60,empty:!trimmed,template:template,license:license};
+  var f={name:'',description:'',language:'',owner:'',repoUrl:'',deps:[],funcs:[],classes:[],entry:'',files:[],features:[],short:trimmed.length>0&&trimmed.length<60,empty:!trimmed,template:template,license:license,style:style||'comprehensive'};
   var gh=trimmed.match(/github\.com\/([\w.-]+)\/([\w.-]+)/);
   if(gh){f.owner=gh[1];f.name=gh[2].replace(/\.git$/,'');f.repoUrl='https://github.com/'+gh[1]+'/'+f.name;}
   var npmName=text.match(/["']name["']\s*:\s*["']([^"']+)["']/);
@@ -366,9 +376,10 @@ function buildMarkdown(f){
   badge+='![Language: '+f.language+'](https://img.shields.io/badge/language-'+encodeURIComponent(f.language)+'-green.svg)';
   badge+=' ![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)\n';
   var md='# '+f.name+'\n\n'+badge+'\n';
+  if(f.style==='starter')md+='<!-- Starter template: replace every TODO before publishing. -->\n\n';
   if(f.description)md+='> '+f.description+'\n\n';
   else md+='> TODO: Add a one-line description explaining what this project does and who it helps.\n\n';
-  md+='## Table of Contents\n\n- [Features](#features)\n- [Installation](#installation)\n- [Quick Start](#quick-start)\n- [API Overview](#api-overview)\n- [Contributing](#contributing)\n- [License](#license)\n\n';
+  if(f.style!=='minimal')md+='## Table of Contents\n\n- [Features](#features)\n- [Installation](#installation)\n- [Quick Start](#quick-start)\n- [API Overview](#api-overview)\n- [Contributing](#contributing)\n- [License](#license)\n\n';
   md+='## Features\n\n';
   if(f.features.length)f.features.forEach(function(x){md+='- '+x+'\n';});
   else if(f.funcs.length)f.funcs.slice(0,5).forEach(function(x){md+='- Exposes `'+x+'()` so callers can reuse this capability without reading the implementation.\n';});
@@ -392,6 +403,7 @@ function buildMarkdown(f){
   }else{
     md+='TODO: Show the shortest working example, including the inputs and expected output.\n\n';
   }
+  if(f.style!=='minimal'){
   md+='## API Overview\n\n';
   if(f.funcs.length||f.classes.length){
     md+='| Symbol | Purpose | Notes |\n|---|---|---|\n';
@@ -402,6 +414,7 @@ function buildMarkdown(f){
   if(f.files.length){md+='## Project Structure\n\n';f.files.forEach(function(x){md+='- `'+x+'` - TODO: one-line purpose.\n';});md+='\n';}
   if(f.repoUrl)md+='## Source\n\nThe canonical repository is ['+f.owner+'/'+f.name+']('+f.repoUrl+').\n\n';
   md+='## Contributing\n\nContributions are welcome. Fork the repository, create a focused branch, add tests for your change, and open a pull request describing the problem and the fix.\n\n';
+  }
   md+='## License\n\n';
   md+=f.license==='none'?'No license file was detected. Add one before publishing if you want others to reuse this work.\n':lc+' - see the [LICENSE](LICENSE) file for details.\n';
   if(f.empty||f.short)md+='\n> Note: '+(f.empty?'No source details were supplied.':'Only a short input was supplied.')+' TODO markers highlight facts that still need to be filled in before publishing.\n';
@@ -428,7 +441,9 @@ function renderPreview(md){
 
 function generateREADME(){
   var raw=document.getElementById('codeInput').value;
-  var facts=detectFacts(raw,document.getElementById('templateSelect').value,document.getElementById('langSelect').value,document.getElementById('licenseSelect').value);
+  var langBox=document.getElementById('langSelect');
+  var facts=detectFacts(raw,document.getElementById('templateSelect').value,langBox.value,document.getElementById('licenseSelect').value,document.getElementById('styleSelect').value);
+  if(langBox.value==='other'||!langBox.value)langBox.value=facts.language;
   var md=buildMarkdown(facts);
   document.getElementById('markdownSource').value=md;
   document.getElementById('previewPane').innerHTML=renderPreview(md);
@@ -459,8 +474,13 @@ function shareTwitter() {
 function shareFacebook() {
   window.open('https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(location.href));
 }
+function openGitHub(){
+  var name=(document.getElementById('markdownSource').value.match(/^# (.+)/m)||[])[1]||'your-project';
+  window.open('https://github.com/new?name='+encodeURIComponent(name)+'&description='+encodeURIComponent('Generated with README Generator'),'_blank','noopener');
+  hintMsg('GitHub opened. Paste your Markdown into the new repository README.md.');
+}
 function copyLink() {
-  navigator.clipboard.writeText(location.href).then(function() { alert('Link copied!'); });
+  copyText(location.href).then(function(){var b=document.querySelector('button[onclick="copyLink()"]');if(b){var old=b.innerHTML;b.textContent='Copied!';setTimeout(function(){b.innerHTML=old;},2000);}}).catch(function(){hintMsg('Copy failed. Copy the link from the address bar.');});
 }
 
 // FAQ data
@@ -493,6 +513,7 @@ function toggleFaq(idx) {
 </script>
 <script data-wrg-common>
 (function(){
+  window.sharePage=function(p){var u=encodeURIComponent(location.href),t=encodeURIComponent(document.title);if(p==='twitter')window.open('https://twitter.com/intent/tweet?text='+t+'&url='+u,'_blank','noopener');else if(p==='facebook')window.open('https://www.facebook.com/sharer/sharer.php?u='+u,'_blank','noopener');else if(p==='copy'){var x=document.createElement('textarea');x.value=location.href;document.body.appendChild(x);x.select();try{document.execCommand('copy');var b=document.querySelector('[data-share-copy]');if(b){b.textContent='Copied!';setTimeout(function(){b.textContent='Copy Link';},2000);}}catch(e){}document.body.removeChild(x);}};
  function icons(){if(window.lucide){try{lucide.createIcons();}catch(e){}}}
  window.toggleTheme=function(){var r=document.documentElement,light=r.getAttribute('data-theme')==='light';r.setAttribute('data-theme',light?'dark':'light');r.classList.toggle('dark',!light);try{localStorage.setItem('theme',light?'dark':'light');}catch(e){}icons();};
  document.querySelectorAll('button[onclick*="toggleTheme"]').forEach(function(b){b.setAttribute('aria-label','Toggle color theme');});

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script data-wrg-theme>(function(){try{var s=localStorage.getItem('theme');var d=s?s!=='light':true;document.documentElement.setAttribute('data-theme',d?'dark':'light');document.documentElement.classList.toggle('dark',d);}catch(e){}})();</script>
     <title>Badges Your README Needs in 2026 — Blog</title>
-    <meta name="description" description="Essential badges every README should have in 2026. Build status, version, license, coverage, and more — with custom badge creation tips.">
+    <meta name="description" content="Essential badges every README should have in 2026. Build status, version, license, coverage, and more — with custom badge creation tips.">
     <link rel="canonical" href="https://readme-generator-tool.com/blog/badges-your-readme-needs-in-2026.html">
     <script src="https://cdn.tailwindcss.com/3.4.1"></script>
 <script>tailwind.config={darkMode:"class"};</script>
@@ -146,6 +146,7 @@ html[data-theme="light"] .glow{box-shadow:none!important}
         </div>
     </article>
 
+    <div class="max-w-4xl mx-auto px-4 mt-10 flex flex-wrap items-center gap-3 text-sm"><span class="text-slate-400">Share:</span><button onclick="sharePage('twitter')" class="bg-slate-700 text-white px-3 py-1.5 rounded-full hover:bg-slate-600">X / Twitter</button><button onclick="sharePage('facebook')" class="bg-blue-700 text-white px-3 py-1.5 rounded-full hover:bg-blue-600">Facebook</button><button data-share-copy onclick="sharePage('copy')" class="bg-slate-600 text-white px-3 py-1.5 rounded-full hover:bg-slate-500">Copy Link</button></div>
     <footer class="border-t border-slate-700/50 bg-slate-900/80 mt-16">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 text-center text-sm text-slate-500"><p>&copy; 2026 README Generator Tool. All rights reserved.</p></div>
     </footer>
@@ -153,6 +154,7 @@ html[data-theme="light"] .glow{box-shadow:none!important}
     <script>window.lucide && lucide.createIcons(); document.getElementById('mobileMenuBtn').addEventListener('click', function(){ document.getElementById('mobileMenu').classList.toggle('hidden'); });</script>
 <script data-wrg-common>
 (function(){
+  window.sharePage=function(p){var u=encodeURIComponent(location.href),t=encodeURIComponent(document.title);if(p==='twitter')window.open('https://twitter.com/intent/tweet?text='+t+'&url='+u,'_blank','noopener');else if(p==='facebook')window.open('https://www.facebook.com/sharer/sharer.php?u='+u,'_blank','noopener');else if(p==='copy'){var x=document.createElement('textarea');x.value=location.href;document.body.appendChild(x);x.select();try{document.execCommand('copy');var b=document.querySelector('[data-share-copy]');if(b){b.textContent='Copied!';setTimeout(function(){b.textContent='Copy Link';},2000);}}catch(e){}document.body.removeChild(x);}};
  function icons(){if(window.lucide){try{lucide.createIcons();}catch(e){}}}
  window.toggleTheme=function(){var r=document.documentElement,light=r.getAttribute('data-theme')==='light';r.setAttribute('data-theme',light?'dark':'light');r.classList.toggle('dark',!light);try{localStorage.setItem('theme',light?'dark':'light');}catch(e){}icons();};
  document.querySelectorAll('button[onclick*="toggleTheme"]').forEach(function(b){b.setAttribute('aria-label','Toggle color theme');});
