@@ -1,88 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://readme-generator-9f5.pages.dev</loc>
-    <lastmod>2026-01-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://readme-generator-9f5.pages.dev/about.html</loc>
-    <lastmod>2026-01-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://readme-generator-9f5.pages.dev/contact.html</loc>
-    <lastmod>2026-01-01</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://readme-generator-9f5.pages.dev/privacy.html</loc>
-    <lastmod>2026-01-01</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.4</priority>
-  </url>
-  <url>
-    <loc>https://readme-generator-9f5.pages.dev/terms.html</loc>
-    <lastmod>2026-01-01</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.4</priority>
-  </url>
-  <url>
-    <loc>https://readme-generator-9f5.pages.dev/faq.html</loc>
-    <lastmod>2026-01-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://readme-generator-9f5.pages.dev/blog/index.html</loc>
-    <lastmod>2026-01-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://readme-generator-9f5.pages.dev/blog/why-developers-hate-writing-readme-and-how-to-fix-it.html</loc>
-    <lastmod>2026-01-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://readme-generator-9f5.pages.dev/blog/perfect-readme-template-for-any-open-source-project.html</loc>
-    <lastmod>2026-01-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://readme-generator-9f5.pages.dev/blog/how-to-write-a-readme-that-attracts-contributors.html</loc>
-    <lastmod>2026-01-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://readme-generator-9f5.pages.dev/blog/badges-your-readme-needs-in-2026.html</loc>
-    <lastmod>2026-01-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://readme-generator-9f5.pages.dev/blog/markdown-cheatsheet-for-readme-files.html</loc>
-    <lastmod>2026-01-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://readme-generator-9f5.pages.dev/blog/github-readme-starter-pack-download.html</loc>
-    <lastmod>2026-01-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://readme-generator-9f5.pages.dev/blog/open-source-project-documentation-best-practices.html</loc>
-    <lastmod>2026-01-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-<url><loc>https://readme-generator-9f5.pages.dev/blog/readme-dr-vs-ai-future-of-developer-documentation.html</loc></url>
+<url><loc>https://readme-generator-9f5.pages.dev</loc><lastmod>2026-12-04</lastmod></url>
+<url><loc>https://readme-generator-9f5.pages.dev/about.html</loc><lastmod>2026-12-04</lastmod></url>
+<url><loc>https://readme-generator-9f5.pages.dev/blog/badges-your-readme-needs-in-2026.html</loc><lastmod>2026-12-04</lastmod></url>
+<url><loc>https://readme-generator-9f5.pages.dev/blog/github-readme-starter-pack-download.html</loc><lastmod>2026-12-04</lastmod></url>
+<url><loc>https://readme-generator-9f5.pages.dev/blog/how-to-write-a-readme-that-attracts-contributors.html</loc><lastmod>2026-12-04</lastmod></url>
+<url><loc>https://readme-generator-9f5.pages.dev/blog/index.html</loc><lastmod>2026-12-04</lastmod></url>
+<url><loc>https://readme-generator-9f5.pages.dev/blog/markdown-cheatsheet-for-readme-files.html</loc><lastmod>2026-12-04</lastmod></url>
+<url><loc>https://readme-generator-9f5.pages.dev/blog/open-source-project-documentation-best-practices.html</loc><lastmod>2026-12-04</lastmod></url>
+<url><loc>https://readme-generator-9f5.pages.dev/blog/perfect-readme-template-for-any-open-source-project.html</loc><lastmod>2026-12-04</lastmod></url>
+<url><loc>https://readme-generator-9f5.pages.dev/blog/readme-dr-vs-ai-future-of-developer-documentation.html</loc><lastmod>2026-12-04</lastmod></url>
+<url><loc>https://readme-generator-9f5.pages.dev/blog/why-developers-hate-writing-readme-and-how-to-fix-it.html</loc><lastmod>2026-12-04</lastmod></url>
+<url><loc>https://readme-generator-9f5.pages.dev/contact.html</loc><lastmod>2026-12-04</lastmod></url>
+<url><loc>https://readme-generator-9f5.pages.dev/faq.html</loc><lastmod>2026-12-04</lastmod></url>
+<url><loc>https://readme-generator-9f5.pages.dev/index.html</loc><lastmod>2026-12-04</lastmod></url>
+<url><loc>https://readme-generator-9f5.pages.dev/privacy.html</loc><lastmod>2026-12-04</lastmod></url>
+<url><loc>https://readme-generator-9f5.pages.dev/terms.html</loc><lastmod>2026-12-04</lastmod></url>
 </urlset>
